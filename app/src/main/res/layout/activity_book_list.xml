@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:padding="16dp"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <Button android:id="@+id/btnImport"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Import/Scan Merge"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvBooks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="12dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <EditText
+            android:id="@+id/etBookName"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:hint="Account book name"/>
+        <EditText
+            android:id="@+id/etCurrency"
+            android:layout_width="80dp" android:layout_height="wrap_content"
+            android:text="CNY"/>
+        <Button
+            android:id="@+id/btnCreate"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Create"/>
+    </LinearLayout>
+</LinearLayout>

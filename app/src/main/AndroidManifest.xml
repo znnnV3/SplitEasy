@@ -1,0 +1,43 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:label="@string/app_name"
+        android:theme="@style/Theme.SplitEasy">
+        <activity android:name=".ui.ImportActivity" />
+        <activity android:name=".ui.ExportActivity" />
+        <activity android:name=".ui.SettleActivity" />
+        <activity android:name=".ui.AddExpenseActivity" />
+        <activity android:name=".ui.MembersActivity" />
+        <activity android:name=".ui.BookHomeActivity" />
+        <!-- 在 <application> 内添加 -->
+        <activity android:name=".ui.ExpenseDetailActivity" />
+
+
+        <!-- 启动页：有 intent-filter 必须声明 exported=true -->
+        <activity
+            android:name=".ui.BookListActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 覆盖库里对 CaptureActivity 的方向设置，消除合并冲突 -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            android:exported="false"
+            tools:replace="android:screenOrientation" />
+    </application>
+
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- target/compile 34 下读写外部存储已废弃，保留兼容旧机，限制到旧版本 -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+</manifest>

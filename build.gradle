@@ -1,0 +1,8 @@
+plugins {
+    id 'com.android.application' version '8.4.0' apply false
+}
+
+// 与 Gradle 8.6 兼容的 clean 任务
+tasks.register('clean', Delete) {
+    delete rootProject.buildDir
+}

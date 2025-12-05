@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.SplitEasy" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+    </style>
+</resources>
